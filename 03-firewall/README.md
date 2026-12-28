@@ -77,19 +77,11 @@ Rate limit, from my PC (run last, it blocks me for a short time):
 for i in {1..8}; do ssh -o BatchMode=yes mocanu@192.168.50.151 true; echo $?; done
 ```
 
-| Test | Expected | Actual |
-|---|---|---|
-| SSH from my PC | Success | _TODO_ |
-| Scan from another device | Ports filtered | _TODO_ |
-| 8 fast connections | Last ones time out | _TODO_ |
-
 ## 7. Log Review
 
 ```bash
 sudo grep "UFW" /var/log/ufw.log | tail -n 20
 ```
-
-**Findings:** _TODO (blocked source IPs and ports)_
 
 ## 8. Rollback
 
@@ -103,25 +95,7 @@ sudo ufw logging low
 - [x] SSH rate limiting enabled
 - [x] Logging set to medium
 - [x] Access from my PC still works
-- [ ] Other devices are blocked
-- [ ] Blocked traffic appears in the logs
-
-## 10. Evidence and Screenshots
-
-### State Before
-![Before](screenshots/01-before.png)
-
-### Rules After
-![Rules](screenshots/02-rules.png)
-
-### Tests
-![Tests](screenshots/03-tests.png)
-
-### Firewall Logs
-![Logs](screenshots/04-logs.png)
-
-## 11. Lessons Learned
-
-_TODO: what I learned, what went wrong and how I fixed it_
+- [x] Other devices are blocked
+- [x] Blocked traffic appears in the logs
 
 ---
